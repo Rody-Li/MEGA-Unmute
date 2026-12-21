@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>会议纪要</title>
+<style>
+@page{size:A4 portrait;margin:25.4mm;@bottom-center{content:"第 " counter(page) " 页 · 共 " counter(pages) " 页";font:9pt "Microsoft YaHei",sans-serif;color:#808080}}
+*{box-sizing:border-box}body{margin:0;background:#edf0f3;color:#202020;font:10.5pt/1.55 "Microsoft YaHei","微软雅黑",sans-serif}
+main.report{max-width:210mm;margin:18px auto;padding:25.4mm;background:white;overflow-wrap:anywhere}
+.report header{text-align:center;border:0;padding:0}.report header h1{position:static;font:700 20pt/1.35 "Microsoft YaHei",sans-serif;color:#1f4e79;margin:0 0 3pt}
+.subject{font-size:13pt;font-weight:700;margin:0}.byline,.note{font-size:9pt;color:#777}.byline{margin:5pt 0 16pt}
+.report section,.report section+section{border:0;margin:0;padding:0}.report h2{position:static;color:#1f4e79;font-size:15pt;line-height:1.45;margin:15pt 0 6pt}.report h3{font-size:12pt;color:#2e75b6;margin:10pt 0 3pt}
+.report h4{font-size:10.5pt;margin:6pt 0 2pt}.report p{margin:3pt 0}.report ul,.report ol{margin:3pt 0 7pt;padding-left:1.65em}
+.report li{margin:2pt 0}.report table{border-collapse:collapse;width:100%;table-layout:fixed;margin:5pt 0}.report td,.report th{border:1px solid #a6b6c5;padding:4pt 6pt;vertical-align:top;text-align:left;font-size:10pt}.report th{background:#deeaf6;color:#1f4e79}
+.facts th{width:23.3%}.tasks col:nth-child(1){width:8%}.tasks col:nth-child(2){width:56%}.tasks col:nth-child(3){width:16%}.tasks th:first-child,.tasks td:first-child{text-align:center}
+.report blockquote{margin:5pt 0 5pt 1.5em;color:#595959;font-style:italic}.report footer{margin-top:12pt;color:#808080;font-size:9pt}
+@media(max-width:700px){main.report{padding:16px;margin:0}.report td,.report th{padding:4px}.tasks col:nth-child(1){width:11%}.tasks col:nth-child(2){width:49%}}
+@media print{body{background:white}main.report{max-width:none;padding:0;margin:0}.report h2,.report h3,.report h4{break-after:avoid}.report tr,.report blockquote{break-inside:avoid}.report thead{display:table-header-group}.report th{print-color-adjust:exact}}
+</style></head>
+<body><main class="report"><header><h1>会 议 纪 要</h1><p class="subject" id="title"></p><p class="byline">整理自 Unmute 会议转写</p></header>
+<section id="basic"><h2>一、会议基本信息</h2><table class="facts"><tbody id="facts"></tbody></table><p class="note">参会人员和发言分布按转写中可识别的发言人统计。</p></section>
+<section id="summary"><h2>二、核心结论摘要</h2></section><section id="body"><h2>三、会议纪要正文</h2></section>
+<section id="actions"><h2>四、待办事项</h2></section><section id="risks"><h2>五、风险与提示</h2></section>
+<footer><strong>数据来源与核实说明</strong><p>本纪要依据会议转写整理。人名、数字和技术术语请以原始录音及会议确认结果为准。</p></footer></main>
+<script type="application/json" id="minutes-data">__MINUTES_DATA__</script>
+<script>
+(() => {
+  "use strict";
+  const get = id => document.getElementById(id);
+  const data = JSON.parse(get("minutes-data").textContent);
+  function add(parent,tag,text) {
+    const node = document.createElement(tag);
+    if (text) node.textContent = text;
+    parent.append(node);
+    return node;
+  }
+  function rich(parent,text) {
+    for (const part of (text || "").split(/(\*\*[^*\n]+\*\*)/))
+      if (part.startsWith("**") && part.endsWith("**") && part.length>4) add(parent,"strong",part.slice(2,-2));
+      else parent.append(document.createTextNode(part));
+  }
+  function bulletList(parent,items) {
+    if (!items.length) return;
+    const list=add(parent,"ul");
+    for (const item of items) rich(add(list,"li"),item);
+  }
+  function fact(label,value) {
+    const row=add(get("facts"),"tr"); add(row,"th",label).scope="row";
+    const cell=add(row,"td");
+    if(label==="会议时间" && value) for(const part of value.split(/\s*｜\s*/)) add(cell,"div",part);
+    else cell.textContent=value || "未记录";
+  }
+  function table(parent,columns,rows,style) {
+    const t=add(parent,"table"); t.className=style;
+    const colgroup=add(t,"colgroup"); columns.forEach(()=>add(colgroup,"col"));
+    const head=add(add(t,"thead"),"tr"); columns.forEach(c=>add(head,"th",c).scope="col");
+    const body=add(t,"tbody"); for(const cells of rows) {const row=add(body,"tr");cells.forEach(v=>rich(add(row,"td"),v));}
+  }
+  get("title").textContent=data.title || "会议记录"; document.title=get("title").textContent+" · 会议纪要";
+  const info=data.reportInfo || {}, speakers=info.speakers || [], times=info.timepoints || [];
+  const subjects=data.topics.length ? data.topics : data.chapters;
+  const names=subjects.map(t=>t.title).filter(Boolean);
+  const keywords=[...new Set(names.filter(n=>!["相关讨论","讨论情况","分段讨论记录"].includes(n)))];
+  fact("会议主题",data.title);fact("会议日期",data.date);fact("会议时间",data.meta);
+  const identified=speakers.map(s=>s.name).filter(n=>n && n!=="未具名发言");
+  if(speakers.some(s=>s.name==="未具名发言"))identified.push("有发言人姓名未确认");
+  fact("参会人员",identified.join("、"));
+  fact("发言分布",speakers.filter(s=>s.name).map(s=>s.name+"（"+s.segments+" 段）").join("；"));
+  fact("议题数量",subjects.length+" 项"+(names.length?"："+names.join(" / "):""));
+  fact("关键词",keywords.length ? keywords.join("、")+"（取自议题标题）" : "未单独提取");fact("记录来源","Unmute 会议转写");
+  const summary=get("summary"),board=data.board;
+  if(data.lead){const p=add(summary,"p");add(p,"strong","会议概述：");rich(p,data.lead);}
+  bulletList(summary,board.summary);
+  for(const decision of data.decisions){const p=add(summary,"p");add(p,"strong","会议结论：");rich(p,decision.outcome);
+    bulletList(summary,[decision.problem && "问题："+decision.problem,...decision.options.map(v=>"讨论方案："+v),decision.basis && "依据："+decision.basis].filter(Boolean));}
+  if(board.cardsTitle && board.cards.length) add(summary,"h3",board.cardsTitle);
+  for(const card of board.cards){add(summary,"h4",card.title);bulletList(summary,card.items);}
+  if(board.rows.length){if(board.tableTitle)add(summary,"h4",board.tableTitle);table(summary,board.columns,board.rows,"details");}
+  if(!data.lead && !data.decisions.length && !board.summary.length && !board.cards.length && !board.rows.length)add(summary,"p","未记录明确结论。");
+  const body=get("body"),risks=[], matched=new Set();
+  function heading(title,at,index){add(body,"h3","议题"+(index+1)+"　"+title+(at?"　录音 "+at:""));}
+  data.topics.forEach((topic,i)=>{
+    const chapter=data.chapters.find(c=>c.title===topic.title && !matched.has(c));
+    heading(topic.title,chapter?.at,i);
+    if(chapter){matched.add(chapter);
+      const items=topic.groups.flatMap(g=>g.items.map(item=>item.text));
+      if(chapter.text && !items.join(" ").includes(chapter.text)) rich(add(body,"p"),chapter.text);}
+    for(const group of topic.groups){if(group.title)add(body,"h4",group.title);const list=add(body,"ul");
+      for(const item of group.items){const li=add(list,"li");if(item.label)add(li,"strong",item.label+"：");rich(li,item.text);
+        if(["风险","未决","待确认","异议"].includes(item.label))risks.push(item.label+"："+item.text);}}
+  });
+  let index=data.topics.length;
+  for(const chapter of data.chapters)if(!matched.has(chapter)){heading(chapter.title,chapter.at,index++);rich(add(body,"p"),chapter.text);}
+  if(!index)add(body,"p","未记录可归纳的议题。");
+  if(data.flow){add(body,"h4",data.flow.caption || "讨论流程");for(const step of data.flow.steps){add(body,"p",step.title);bulletList(body,step.items);}if(data.flow.note)add(body,"p",data.flow.note);}
+  if(data.quotes.length)add(body,"h4","发言摘录");
+  for(const q of data.quotes){add(body,"blockquote","“"+q.text+"”"+(q.speaker?"　——"+q.speaker:""));if(q.why)add(body,"p",q.why);}
+  if(data.actions.length){
+    const rows=data.actions.map((a,i)=>{const matches=times.filter(v=>v.task===a.task && v.owner===a.owner && v.due===a.due);
+      return [String(i+1),a.task+(a.due?"（期限："+a.due+"）":""),a.owner || "未指定",matches.length===1?matches[0].at:"未记录"];});
+    table(get("actions"),["序号","待办事项","责任人","记录时间点"],rows,"tasks");
+  } else add(get("actions"),"p","未记录待办事项。");
+  if(risks.length)bulletList(get("risks"),[...new Set(risks)]);else add(get("risks"),"p","转写中未单独标注明确风险或待确认事项。");
+})();
+</script></body></html>

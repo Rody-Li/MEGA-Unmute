@@ -1,0 +1,495 @@
+ffmpeg version 9.0.2 Copyright (c) 2000-2026 the FFmpeg developers
+  built with Microsoft (R) C/C++ Optimizing Compiler Version 19.44.35229 for x64
+  configuration: --toolchain=msvc --cc=/c/UnmuteBuild/ffmpeg-9.0.2-030014/cl-msvc.sh --cxx=/c/UnmuteBuild/ffmpeg-9.0.2-030014/cl-msvc.sh --arch=x86_64 --target-os=win64 --disable-autodetect --disable-gpl --disable-version3 --disable-nonfree --enable-small --disable-debug --disable-x86asm --disable-doc --disable-ffplay --disable-ffprobe --disable-shared --enable-static --disable-avdevice --disable-swscale --disable-network --disable-hwaccels --disable-devices --disable-encoders --enable-encoder=pcm_s16le --disable-muxers --enable-muxer=wav --disable-protocols --enable-protocol=file --disable-filters --enable-filter='aresample,aformat,anull' --disable-bzlib --disable-iconv --disable-lzma --disable-schannel --disable-sdl2 --disable-zlib --disable-amf --disable-cuda-llvm --disable-cuvid --disable-d3d11va --disable-d3d12va --disable-dxva2 --disable-ffnvcodec --disable-nvdec --disable-nvenc --disable-mediafoundation --disable-vaapi --disable-vdpau --disable-vulkan --extra-cflags='-MT -Brepro' --extra-ldflags=-Brepro
+  libavutil      61.  1.102 / 61.  1.102
+  libavcodec     63.  1.102 / 63.  1.102
+  libavformat    63.  1.102 / 63.  1.102
+  libavfilter    12.  1.102 / 12.  1.102
+  libswresample   7.  1.102 /  7.  1.102
+Decoders:
+ V..... = Video
+ A..... = Audio
+ S..... = Subtitle
+ .F.... = Frame-level multithreading
+ ..S... = Slice-level multithreading
+ ...X.. = Codec is experimental
+ ....B. = Supports draw_horiz_band
+ .....D = Supports direct rendering method 1
+ ------
+ V....D 012v                 
+ V....D 4xm                  
+ V....D 8bps                 
+ V....D aasc                 
+ V....D agm                  
+ VF...D aic                  
+ V....D alias_pix            
+ V....D amv                  
+ V....D anm                  
+ V....D ansi                 
+ VFS..D apv                  
+ V....D arbc                 
+ V....D argo                 
+ V....D asv1                 
+ V....D asv2                 
+ V....D aura                 
+ V....D aura2                
+ V....D av1                  
+ V....D avrn                 
+ V....D avrp                 
+ V....D avs                  
+ V....D avui                 
+ V....D bethsoftvid          
+ V....D bfi                  
+ V....D binkvideo            
+ V....D bintext              
+ VF.... bitpacked            
+ V....D bmp                  
+ V....D bmv_video            
+ V....D brender_pix          
+ V....D c93                  
+ V....D cavs                 
+ V....D cdgraphics           
+ V....D cdtoons              
+ V....D cdxl                 
+ VF...D cfhd                 
+ V....D cinepak              
+ V....D clearvideo           
+ V....D cljr                 
+ VF...D cllc                 
+ V....D eacmv                 (codec cmv)
+ V....D cpia                 
+ VF...D cri                  
+ V....D camstudio             (codec cscd)
+ V....D cyuv                 
+ V.S..D dds                  
+ V....D dfa                  
+ V.S..D dirac                
+ VFS..D dnxhd                
+ VF...D dpx                  
+ V....D dsicinvideo          
+ VFS..D dvvideo              
+ VF...D dxtory               
+ VFS..D dxv                  
+ V....D escape124            
+ V....D escape130            
+ VFS..D ffv1                 
+ VF..BD ffvhuff              
+ V.S..D fic                  
+ V....D fits                 
+ V....D flic                 
+ V...BD flv                   (codec flv1)
+ V....D fmvc                 
+ VF...D fraps                
+ V....D frwu                 
+ V....D gdv                  
+ V....D gem                  
+ V....D gif                  
+ V....D h261                 
+ V...BD h263                 
+ V...BD h263i                
+ V...BD h263p                
+ VFS..D h264                 
+ VFS..D hap                  
+ VF...D hdr                  
+ VFS..D hevc                 
+ V....D hnm4video            
+ V....D hq_hqa               
+ VFS..D hqx                  
+ VF..BD huffyuv              
+ VF..BD hymt                 
+ V....D idcinvideo            (codec idcin)
+ V....D idf                  
+ V....D iff                   (codec iff_ilbm)
+ V....D imm4                 
+ V..... imm5                 
+ V....D indeo2               
+ V....D indeo3               
+ V....D indeo4               
+ V....D indeo5               
+ V....D interplayvideo       
+ V....D ipu                  
+ VFS..D jpeg2000             
+ V....D jpegls               
+ V....D jv                   
+ V....D kgv1                 
+ V....D kmvc                 
+ VF...D lagarith             
+ V....D lead                 
+ V....D loco                 
+ V....D m101                 
+ V....D eamad                 (codec mad)
+ VFS..D magicyuv             
+ VF...D mdec                 
+ V....D media100             
+ VF...D mimic                
+ V....D mjpeg                
+ V....D mjpegb               
+ V....D mmvideo              
+ V....D mobiclip             
+ V....D motionpixels         
+ V.S.BD mpeg1video           
+ V.S.BD mpeg2video           
+ V.S.BD mpegvideo             (codec mpeg2video)
+ VF..BD mpeg4                
+ V....D msa1                 
+ V...BD msmpeg4v1            
+ V...BD msmpeg4v2            
+ V...BD msmpeg4               (codec msmpeg4v3)
+ V....D msp2                 
+ V....D msrle                
+ V....D mss1                 
+ V....D mss2                 
+ V....D msvideo1             
+ VF...D mszh                 
+ V....D mts2                 
+ V....D mv30                 
+ V....D mvc1                 
+ V....D mvc2                 
+ V....D mvdv                 
+ V....D mxpeg                
+ VF...D notchlc              
+ V....D nuv                  
+ V....D paf_video            
+ V....D pam                  
+ V....D pbm                  
+ V....D pcx                  
+ V....D pfm                  
+ V....D pgm                  
+ V....D pgmyuv               
+ V....D pgx                  
+ V....D phm                  
+ VF...D photocd              
+ V....D pictor               
+ VF...D pixlet               
+ V....D ppm                  
+ VFS..D prores               
+ VFS..D prores_raw           
+ V....D prosumer             
+ VF...D psd                  
+ V....D ptx                  
+ V....D qdraw                
+ VF...D qoi                  
+ V....D qpeg                 
+ V....D qtrle                
+ V....D r10k                 
+ V....D r210                 
+ V..... rawvideo             
+ V....D rl2                  
+ V....D roqvideo              (codec roq)
+ V....D rpza                 
+ VF...D rtv1                 
+ V....D rv10                 
+ V....D rv20                 
+ VF...D rv30                 
+ VF...D rv40                 
+ V.S..D rv60                 
+ V....D sanm                 
+ V....D scpr                 
+ V....D sga                  
+ V....D sgi                  
+ V....D sgirle               
+ VF...D sheervideo           
+ V....D simbiosis_imx        
+ V....D smackvid              (codec smackvideo)
+ V....D smc                  
+ V....D smvjpeg              
+ V....D snow                 
+ V....D sp5x                 
+ VFS..D speedhq              
+ V....D sunrast              
+ V....D svq1                 
+ V...BD svq3                 
+ V....D targa                
+ V....D targa_y216           
+ V....D eatgq                 (codec tgq)
+ V....D eatgv                 (codec tgv)
+ VF..BD theora               
+ V....D thp                  
+ V....D tiertexseqvideo      
+ VF...D tiff                 
+ V....D tmv                  
+ V....D eatqi                 (codec tqi)
+ V....D truemotion1          
+ V....D truemotion2          
+ V....D truemotion2rt        
+ V....D tscc2                
+ V....D txd                  
+ V....D ultimotion            (codec ulti)
+ VF...D utvideo              
+ VFS..D v210                 
+ V....D v210x                
+ V....D vb                   
+ VF...D vble                 
+ V.S..D vbn                  
+ V....D vc1                  
+ V....D vc1image             
+ V....D vcr1                 
+ V....D xl                    (codec vixl)
+ V....D vmdvideo             
+ VFS..D vmix                 
+ V....D vmnc                 
+ V....D vnull                
+ VF..BD vp3                  
+ VF..BD vp4                  
+ V....D vp5                  
+ V....D vp6                  
+ V.S..D vp6a                 
+ V....D vp6f                 
+ V....D vp7                  
+ VFS..D vp8                  
+ VFS..D vp9                  
+ V....D vqc                  
+ V....D vvc                  
+ VF...D wbmp                 
+ VF...D webp                 
+ V.S..D webp_anim            
+ V...BD wmv1                 
+ V...BD wmv2                 
+ V....D wmv3                 
+ V....D wmv3image            
+ V....D wnv1                 
+ V..... wrapped_avframe      
+ V....D vqavideo              (codec ws_vqa)
+ V....D xan_wc3              
+ V....D xan_wc4              
+ V....D xbin                 
+ V....D xbm                  
+ V....D xface                
+ V....D xpm                  
+ V....D xwd                  
+ V....D y41p                 
+ VF...D ylc                  
+ V....D yop                  
+ V....D yuv4                 
+ A....D 8svx_exp             
+ A....D 8svx_fib             
+ A....D aac                  
+ A....D aac_fixed             (codec aac)
+ A....D aac_latm             
+ A....D ac3                  
+ A....D ac3_fixed             (codec ac3)
+ A....D acelp.kelvin         
+ A....D adpcm_4xm            
+ A....D adpcm_adx            
+ A....D adpcm_afc            
+ A....D adpcm_agm            
+ A....D adpcm_aica           
+ A....D adpcm_argo           
+ A....D adpcm_ct             
+ A....D adpcm_dtk            
+ A....D adpcm_ea             
+ A....D adpcm_ea_maxis_xa    
+ A....D adpcm_ea_r1          
+ A....D adpcm_ea_r2          
+ A....D adpcm_ea_r3          
+ A....D adpcm_ea_xas         
+ A....D g722                  (codec adpcm_g722)
+ A....D g726                  (codec adpcm_g726)
+ A....D g726le                (codec adpcm_g726le)
+ A....D adpcm_ima_acorn      
+ A....D adpcm_ima_alp        
+ A....D adpcm_ima_amv        
+ A....D adpcm_ima_apc        
+ A....D adpcm_ima_apm        
+ A....D adpcm_ima_cunning    
+ A....D adpcm_ima_dat4       
+ A....D adpcm_ima_dk3        
+ A....D adpcm_ima_dk4        
+ A....D adpcm_ima_ea_eacs    
+ A....D adpcm_ima_ea_sead    
+ A....D adpcm_ima_iss        
+ A....D adpcm_ima_moflex     
+ A....D adpcm_ima_mtf        
+ A....D adpcm_ima_oki        
+ A....D adpcm_ima_qt         
+ A....D adpcm_ima_rad        
+ A....D adpcm_ima_smjpeg     
+ A....D adpcm_ima_ssi        
+ A....D adpcm_ima_wav        
+ A....D adpcm_ima_ws         
+ A....D adpcm_ima_xbox       
+ A....D adpcm_ms             
+ A....D adpcm_mtaf           
+ A....D adpcm_psx            
+ A....D adpcm_sanyo          
+ A....D adpcm_sbpro_2        
+ A....D adpcm_sbpro_3        
+ A....D adpcm_sbpro_4        
+ A....D adpcm_swf            
+ A....D adpcm_thp            
+ A....D adpcm_thp_le         
+ A....D adpcm_vima           
+ A....D adpcm_xa             
+ A....D adpcm_xmd            
+ A....D adpcm_yamaha         
+ A....D adpcm_zork           
+ AF...D alac                 
+ A....D amrnb                 (codec amr_nb)
+ A....D amrwb                 (codec amr_wb)
+ A....D anull                
+ A....D apac                 
+ A....D ape                  
+ A....D aptx                 
+ A....D aptx_hd              
+ A....D atrac1               
+ A....D atrac3               
+ A....D atrac3al             
+ A....D atrac3plus            (codec atrac3p)
+ A....D atrac3plusal          (codec atrac3pal)
+ A....D atrac9               
+ A....D on2avc                (codec avc)
+ A....D binkaudio_dct        
+ A....D binkaudio_rdft       
+ A....D bmv_audio            
+ A....D bonk                 
+ A....D cbd2_dpcm            
+ A....D comfortnoise         
+ A....D cook                 
+ A....D derf_dpcm            
+ A....D dfpwm                
+ A....D dolby_e              
+ A.S..D dsd_lsbf             
+ A.S..D dsd_lsbf_planar      
+ A.S..D dsd_msbf             
+ A.S..D dsd_msbf_planar      
+ A....D dsicinaudio          
+ A....D dss_sp               
+ A....D dst                  
+ A....D dca                   (codec dts)
+ A....D dvaudio              
+ A....D eac3                 
+ A....D evrc                 
+ A....D fastaudio            
+ AF...D flac                 
+ A....D ftr                  
+ A....D g723_1               
+ A....D g728                 
+ A....D g729                 
+ A....D gremlin_dpcm         
+ A....D gsm                  
+ A....D gsm_ms               
+ A....D hca                  
+ A....D hcom                 
+ A....D iac                  
+ A....D ilbc                 
+ A....D imc                  
+ A....D interplay_dpcm       
+ A....D interplayacm         
+ A....D mace3                
+ A....D mace6                
+ A....D metasound            
+ A....D misc4                
+ A....D mlp                  
+ A....D mp1                  
+ A....D mp1float              (codec mp1)
+ A....D mp2                  
+ A....D mp2float              (codec mp2)
+ A....D mp3float              (codec mp3)
+ A....D mp3                  
+ A....D mp3adufloat           (codec mp3adu)
+ A....D mp3adu               
+ A....D mp3on4float           (codec mp3on4)
+ A....D mp3on4               
+ A....D als                   (codec mp4als)
+ A....D msnsiren             
+ A....D mpc7                  (codec musepack7)
+ A....D mpc8                  (codec musepack8)
+ A....D nellymoser           
+ A....D opus                 
+ A....D osq                  
+ A....D paf_audio            
+ A....D pcm_alaw             
+ A....D pcm_bluray           
+ A....D pcm_dvd              
+ A....D pcm_f16le            
+ A....D pcm_f24le            
+ A....D pcm_f32be            
+ A....D pcm_f32le            
+ A....D pcm_f64be            
+ A....D pcm_f64le            
+ A....D pcm_lxf              
+ A....D pcm_mulaw            
+ A....D pcm_s16be            
+ A....D pcm_s16be_planar     
+ A....D pcm_s16le            
+ A....D pcm_s16le_planar     
+ A....D pcm_s24be            
+ A....D pcm_s24daud          
+ A....D pcm_s24le            
+ A....D pcm_s24le_planar     
+ A....D pcm_s32be            
+ A....D pcm_s32le            
+ A....D pcm_s32le_planar     
+ A....D pcm_s64be            
+ A....D pcm_s64le            
+ A....D pcm_s8               
+ A....D pcm_s8_planar        
+ A....D pcm_sga              
+ A....D pcm_u16be            
+ A....D pcm_u16le            
+ A....D pcm_u24be            
+ A....D pcm_u24le            
+ A....D pcm_u32be            
+ A....D pcm_u32le            
+ A....D pcm_u8               
+ A....D pcm_vidc             
+ A....D qcelp                
+ A....D qdm2                 
+ A....D qdmc                 
+ A....D qoa                  
+ A....D real_144              (codec ra_144)
+ A....D real_288              (codec ra_288)
+ A....D ralf                 
+ A....D rka                  
+ A....D roq_dpcm             
+ A....D s302m                
+ A....D sbc                  
+ A....D sdx2_dpcm            
+ A....D shorten              
+ A....D sipr                 
+ A....D siren                
+ A....D smackaud              (codec smackaudio)
+ A....D sol_dpcm             
+ A....D speex                
+ AF...D tak                  
+ A....D truehd               
+ A....D truespeech           
+ AF...D tta                  
+ A....D twinvq               
+ A....D vmdaudio             
+ A....D vorbis               
+ A....D wady_dpcm            
+ A....D wavarc               
+ A....D wavesynth            
+ AFS..D wavpack              
+ A....D ws_snd1               (codec westwood_snd1)
+ A....D wmalossless          
+ A....D wmapro               
+ A....D wmav1                
+ A....D wmav2                
+ A....D wmavoice             
+ A....D xan_dpcm             
+ A....D xma1                 
+ A....D xma2                 
+ S..... ssa                   (codec ass)
+ S..... ass                  
+ S..... dvbsub                (codec dvb_subtitle)
+ S..... dvdsub                (codec dvd_subtitle)
+ S..... cc_dec                (codec eia_608)
+ S..... pgssub                (codec hdmv_pgs_subtitle)
+ S..... jacosub              
+ S..... microdvd             
+ S..... mov_text             
+ S..... mpl2                 
+ S..... pjs                  
+ S..... realtext             
+ S..... sami                 
+ S..... stl                  
+ S..... srt                   (codec subrip)
+ S..... subrip               
+ S..... subviewer            
+ S..... subviewer1           
+ S..... text                 
+ S..... vplayer              
+ S..... webvtt               
+ S..... xsub                 

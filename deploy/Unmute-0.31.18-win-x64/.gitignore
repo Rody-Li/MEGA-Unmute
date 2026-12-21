@@ -1,0 +1,10 @@
+# Runtime and local state
+log/
+*.log
+*.bak
+*.db
+*.sqlite
+*.sqlite3
+*.tmp
+*.dmp
+*.user

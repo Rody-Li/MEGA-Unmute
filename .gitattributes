@@ -1,0 +1,23 @@
+# Store text with LF in the repository; Windows checkouts get CRLF via core.eol.
+# This keeps commits made from Windows, WSL and CI byte-identical.
+* text=auto
+*.ps1 text eol=crlf
+*.nsi text eol=crlf
+*.sln text eol=crlf
+*.png binary
+*.ico binary
+*.bmp binary
+*.ttf binary
+*.onnx binary
+*.mp3 binary
+# Approved prompt/template hashes cover their original bytes, including CRLF.
+assets/minutes/* -text whitespace=cr-at-eol
+# These files must match the corresponding FFmpeg source-kit records byte for byte.
+assets/licenses/FFmpeg/BUILD-INFO.txt -text whitespace=cr-at-eol
+assets/licenses/FFmpeg/SOURCE-INFO.md -text whitespace=cr-at-eol
+
+deploy/Unmute-0.31.18-win-x64/**/*.dll filter=lfs diff=lfs merge=lfs -text
+deploy/Unmute-0.31.18-win-x64/**/*.exe filter=lfs diff=lfs merge=lfs -text
+deploy/Unmute-0.31.18-win-x64/**/*.onnx filter=lfs diff=lfs merge=lfs -text
+deploy/Unmute-0.31.18-win-x64/**/*.xz filter=lfs diff=lfs merge=lfs -text
+deploy/Unmute-0.31.18-win-x64/**/*.gz filter=lfs diff=lfs merge=lfs -text

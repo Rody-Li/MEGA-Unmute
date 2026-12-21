@@ -1,0 +1,23 @@
+Microsoft (R) COFF/PE Dumper Version 14.44.35229.0
+Copyright (C) Microsoft Corporation.  All rights reserved.
+
+
+Dump of file ffmpeg.exe
+
+File Type: EXECUTABLE IMAGE
+
+  Image has the following dependencies:
+
+    bcrypt.dll
+    PSAPI.DLL
+    SHELL32.dll
+    KERNEL32.dll
+
+  Summary
+
+      691000 .data
+        1000 .fptable
+       24000 .pdata
+      318000 .rdata
+        A000 .reloc
+      679000 .text
